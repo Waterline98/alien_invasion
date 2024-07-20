@@ -33,11 +33,9 @@ def check_keydown_events(event, ai_settings,screen, ship, bullets):
         elif event.key == pygame.K_LEFT:
                 ship.moving_left = True
         elif event.key == pygame.K_SPACE:
-                # Создание новой пули и включение ее в группу bullets. 
-                # Если значение len(bullets)меньше трех, создается новая пуля.
-                if len(bullets) < ai_settings.bullets_allowed:
-                        new_bullet = Bullet(ai_settings, screen, ship)
-                        bullets.add(new_bullet)
+                fire_bullet(ai_settings, screen, ship, bullets)
+
+                
 
 
 def check_keyup_events(event, ship):
@@ -87,3 +85,16 @@ def update_bullets(bullets):
                 # Выводит количество пуль отображенных на экране в 
                 # терминальном окне. 
                 #print(len(bullets))             
+
+def fire_bullet(ai_settings, screen, ship, bullets):
+        """Выпускает пулю, если максимум еще не достигнут."""
+        # Создание новой пули и включение ее в группу bullets. 
+         # Если значение len(bullets)меньше задается переменной 
+         # bullets_allowed = 5, создается новая пуля.
+        if len(bullets) < ai_settings.bullets_allowed:
+                new_bullet = Bullet(ai_settings, screen, ship)
+                bullets.add(new_bullet)
+
+
+
+
