@@ -1,0 +1,56 @@
+import pygame
+
+
+from settings import Settings 
+from ship import Ship
+import game_functions as gf
+from pygame.sprite import Group
+
+def run_game():
+    """Инициализирует игру и создает игровые ресурсы."""
+    pygame.init()
+    # Создаем экземпляр Settings и сохраняем в  self.settings после вызова pygame.init()
+    ai_settings = Settings()
+
+    
+
+    screen = pygame.display.set_mode(
+        (ai_settings.screen_width, ai_settings.screen_height))
+    pygame.display.set_caption("Alien Invasion")
+
+    #icon = pygame.image.load('icons/icon3.webp')
+    #pygame.display.set_icon(icon)
+    pygame.display.set_icon(pygame.image.load('icons/icon3.webp'))
+
+    # Создание корабля.
+    ship = Ship(ai_settings, screen)
+
+    # Создание группы для хранения пуль.
+    bullets = Group()
+    
+    
+   
+
+    
+    """Запуск основного цикла игры."""
+    while True:
+        # Добавляем метод update(), чтобы при каждом проходе цикла вызывался метод корабля.
+        gf.check_events(ai_settings, screen, ship, bullets)
+        ship.update()
+        gf.update_bullets(bullets)
+        gf.update_screen(ai_settings, screen, ship, bullets)
+        # Основной цикл игры: 
+        # 1)Проверяет ввод, полученный от игрока. 
+        # 2) Обновляет козицию корабля. 
+        # 3) Обн. кол-во всех выпущенных пуль. 
+        # 4) Обн. позиции игровых элементов и выводит новыый экран.
+
+
+
+run_game()    
+
+
+
+
+
+
