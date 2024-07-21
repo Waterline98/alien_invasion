@@ -1,11 +1,11 @@
 import pygame
 
-
+from pygame.sprite import Group
 from settings import Settings 
 from ship import Ship
 from alien import Alien 
 import game_functions as gf
-from pygame.sprite import Group
+
 
 def run_game():
     """Инициализирует игру и создает игровые ресурсы."""
@@ -21,22 +21,26 @@ def run_game():
     #pygame.display.set_icon(icon)
     pygame.display.set_icon(pygame.image.load('icons/icon3.webp'))
 
-    # Создание экземпляра корабля.
+    # Создание экземпляра корабля, группы пуль и группы пришельцев.
     ship = Ship(ai_settings, screen)
-
     # Создание группы для хранения пуль.
     bullets = Group()
-
     # Создание  экземпляра пришельца.
-    alien = Alien(ai_settings, screen)
-    
+    #alien = Alien(ai_settings, screen)
+    # Создание группы для хранения пришельцев.
+    aliens = Group()
+
+    # Создание флота пришельцев.
+    gf.create_fleet(ai_settings, screen, aliens)
+
+
     """Запуск основного цикла игры."""
     while True:
         # Добавляем метод update(), чтобы при каждом проходе цикла вызывался метод корабля.
         gf.check_events(ai_settings, screen, ship, bullets)
         ship.update()
         gf.update_bullets(bullets)
-        gf.update_screen(ai_settings, screen, ship, alien, bullets)
+        gf.update_screen(ai_settings, screen, ship, aliens, bullets)
         # Основной цикл игры: 
         # 1)Проверяет ввод, полученный от игрока. 
         # 2) Обновляет козицию корабля. 

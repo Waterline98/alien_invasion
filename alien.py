@@ -1,5 +1,7 @@
 import pygame
 
+from pygame.sprite import Sprite
+
 class Alien(Sprite):
     """Класс, представляющий одного пришельца."""
     def __init__(self, ai_settings, screen):
@@ -9,8 +11,10 @@ class Alien(Sprite):
         self.ai_settings = ai_settings
         # Загрузка изображения пришельца и назначение атрибута rect.
         self.image = pygame.image.load('images_alien_ship/as.png')
-        self.image_2 = pygame.image.load('images_alien_ship/as2.png')
         self.rect = self.image.get_rect()
+
+        #self.image_2 = pygame.image.load('images_alien_ship/as2.png')
+
         # Каждый новый пришелец появляется в левом верхнем углу экрана.
         # При этом слева от него доб. интервал, равный ширине приш., 
         # а над ним - интервал, равный высоте.

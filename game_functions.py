@@ -3,6 +3,7 @@ import sys
 import pygame
 
 from bullet import Bullet
+from alien import Alien
 
 # def check_events(ship):        
 #     """Обрабатывает нажатия клавиш и события мыши."""
@@ -59,19 +60,24 @@ def check_events(ai_settings, screen, ship, bullets):
                 elif event.type == pygame.KEYDOWN:
                         check_keydown_events(event, ai_settings, screen, ship, bullets)
 
-def update_screen(ai_settings, screen, ship, bullets):
+def update_screen(ai_settings, screen, ship, aliens, bullets):
         """Обновляет изображения на экране и отображает новый экран."""
         screen.fill(ai_settings.bg_color)
 
-        #Все пули ваводятся позади изображений корабля и проишельцев.
+        #Все пули ваводятся позади изображений корабля и пришельцев.
         for bullet in bullets.sprites():
                 bullet.draw_bullet()
 
         ship.blitme()
+        # Пришелец выводится после прорисовки корабля и пуль. 
+        # Приш. будут нах. на верхнем "слое" экрана.
+        #alien.blitme()
 
-        
+        # Вызываем метод draw() лдя группы, Pygame автомат. выводит 
+        # каждый элемент  группы в позиции, определ. его атрибутом rect.
+        # Вызов ниже рисует каждого приш. в группе на экране.
+        aliens.draw(screen)
                 
-
         #Отображение последнего прорисованного экрана.
         pygame.display.flip()
 
@@ -96,6 +102,64 @@ def fire_bullet(ai_settings, screen, ship, bullets):
         if len(bullets) < ai_settings.bullets_allowed:
                 new_bullet = Bullet(ai_settings, screen, ship)
                 bullets.add(new_bullet)
+
+# def create_fleet(ai_settings, screen, aliens):
+#         """Создает флот пhишельцев."""
+#         #Создание приш. и вычисление ко-ва приш. в ряду.
+#         # Интервал между соседними приш. равен одной ширине приш. 
+
+#         # Создаем переменную для вычисления ширины и высоты одного приш.
+#         alien = Alien(ai_settings, screen)
+#         # Ширина приш. опред.  по его атрибуту rect
+#         alien_width = alien.rect.width
+#         # Вычисляется горизонтальлное пространств и кол-во приш., которые  поместятся.
+#         available_space_x = ai_settings.screen_width - 2*alien_width
+#         # Используем int(), чтобы вычисленное кол-во  приш. было целым.
+#         # функция  range() должна получать целое число.
+#         # функция int() отсекает дробную часть и округляет в меньш. сторону.
+#         number_aliens_x  = int(available_space_x/(2*alien_width))
+
+#         # Создание первого ряда приш.
+#         # Создается цикл от 0 до (кол-ва создаваемых приш.)
+#         for alien_number in range(number_aliens_x):
+#                 # Создание приш. и размещение его в ряду.
+#                 # Создаем нового приш.
+#                 alien = Alien(ai_settings, screen)
+#                 # Задается его координата  х для размещения его в ряду.
+#                 # Каждый приш. сдвигается вправо на одну  ширину от левого поля.
+#                 # Затем ширина приш. умнож. на 2, чтобы учесть полное пространство, 
+#                 # выделен. для одного приш., включая пустой интервал справа, 
+#                 # а полученная величина умножается на позицию приш. в ряду.
+#                 alien.x = alien_width + 2*alien_width*alien_number
+#                 alien.rect.x = alien.x
+#                 # Новый приш. доб. в группу aliens
+#                 aliens.add(alien)
+
+# Рефакторинг create_fleet() добавляем две функции get_number_aliens_x and create_alien
+def get_number_aliens_x(ai_settings, alien_width):
+        """Вычисляет количество пришeльцев в ряду."""
+        available_space_x = ai_settings.screen_width - 2*alien_width
+        number_aliens_x = int(available_space_x / (2*alien_width))
+        return number_aliens_x
+
+def create_alien(ai_settings, screen, aliens, alien_number):
+        """Создает пришельца и размещает его в ряду."""
+        alien = Alien(ai_settings, screen)
+        alien_width = alien.rect.width
+        alien.x = alien_width + 2 * alien_width*alien_number
+        alien.rect.x = alien.x
+        aliens.add(alien)
+
+def create_fleet(ai_settings, screen, aliens):
+        """Создает флот пришельцев."""
+        # Создание пришельца и вычисление кол-ва пришельцев в ряду. 
+        alien = Alien(ai_settings, screen)
+        number_aliens_x = get_number_aliens_x(ai_settings, alien.rect.width)
+
+        # Создание первого ряда пришельцев.
+        for alien_number in range(number_aliens_x):
+                create_alien(ai_settings, screen, aliens, alien_number)
+
 
 
 
