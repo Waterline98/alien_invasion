@@ -12,7 +12,7 @@ class Ship():
 
         #Загружает изображение корабля и получение прямоугольник.
         #self.image = pygame.image.load('images/ship5.png')
-        self.image = pygame.image.load('images1/ship1.webp')
+        self.image = pygame.image.load('images_ship/ship1.webp')
         self.rect = self.image.get_rect()
         self.screen_rect = screen.get_rect()
         # Каждый новый корабль появляется у нижнего края экрана.
