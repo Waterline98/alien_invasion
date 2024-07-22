@@ -8,7 +8,7 @@ class Settings():
         self.bg_color = (230, 230, 230)
 
         # Настройки корабля.
-        self.ship_speed_factor = (10.5)
+        self.ship_speed_factor = 1
 
         # Параметры пули.
         self.bullet_speed_factor = 1
@@ -16,5 +16,5 @@ class Settings():
         self.bullet_height = 15
         self.bullet_color = (60, 60, 60)
         # Макс. допуст. кол-во пуль
-        self.bullets_allowed = 5
+        self.bullets_allowed = 1
 
