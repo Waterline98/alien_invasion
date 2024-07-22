@@ -3,7 +3,7 @@ import pygame
 from pygame.sprite import Sprite
 
 class Alien(Sprite):
-    """Класс, представляющий одного пришельца."""
+    """Класс, представляющий корабль одного пришельца."""
     def __init__(self, ai_settings, screen):
         """Инициализирует пришельца и задает его начальную позицию."""
         super(Alien, self).__init__()
@@ -27,3 +27,31 @@ class Alien(Sprite):
         """Выводит пришельца в текущем положении."""
         self.screen.blit(self.image, self.rect)
 
+    def update(self):
+        # """Перемещает корабли пришельцев вправо."""
+        # # При каждом обновлении поз. приш. мы смеещаем его на величину, 
+        # # хран. в alien_speed_factor. Точная поз. приш. хран. в атрибуте self.x, 
+        # # который может принимать вещественные значения. 
+        # # Затем self.x исп. для обновл. поз. прямоугольника приш.
+        # self.x += self.ai_settings.alien_speed_factor
+        # self.rect.x = self.x
+        """Перемещает корабли пришельцев влево и вправо."""
+        # Изменения в методе update(). 
+        # Скорость приш. умножается на значение fleet_direction. 
+        # Если занчение fleet_direction равно 1, 
+        # то значение alien_speed_factor прибавляется к текущей поз. приш.. 
+        # Если значение fleet_direction равно -1, то значение вычитается 
+        # из позиции приш.(который премещ.влево)
+        self.x += (self.ai_settings.alien_speed_factor*
+                   self.ai_settings.fleet_direction)
+        self.rect.x = self.x
+
+    def check_edges(self):
+        """Возвращает True, если приш. находится у края экрана."""
+        screen_rect = self.screen.get_rect()
+        if self.rect.right >= screen_rect.right:
+            return True
+        elif self.rect.left <= 0:
+            return True
+        
+    
