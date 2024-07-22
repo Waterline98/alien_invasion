@@ -69,6 +69,7 @@ def update_screen(ai_settings, screen, ship, aliens, bullets):
                 bullet.draw_bullet()
 
         ship.blitme()
+        
         # Пришелец выводится после прорисовки корабля и пуль. 
         # Приш. будут нах. на верхнем "слое" экрана.
         #alien.blitme()
