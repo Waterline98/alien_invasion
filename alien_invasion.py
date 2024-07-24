@@ -39,7 +39,7 @@ def run_game():
         # Добавляем метод update(), чтобы при каждом проходе цикла вызывался метод корабля.
         gf.check_events(ai_settings, screen, ship, bullets)
         ship.update()
-        gf.update_bullets(bullets)
+        gf.update_bullets(ai_settings, screen, ship, aliens, bullets)
         gf.update_aliens(ai_settings, aliens)
         gf.update_screen(ai_settings, screen, ship, aliens, bullets)
         # Основной цикл игры: 
@@ -53,7 +53,13 @@ def run_game():
 
 run_game()    
 
-
+# Коллизия - это перекрытия игровых элементов. 
+# для выявления коллизий используется метод sprite.groupcollide()
+# этот метод сравнивает прям.угол rect каждой пули с прям.угол rect
+# каждого пришельца и возвращает словарь с пулями и пришельцами,
+# между которыми обнаружены коллизии. Каждый ключ в словаре это пуля, 
+# а ассоциированное с ним значение - пришелец, в которого попала пуля.
+# реализация: см. game_functions.py функция update_bullets()
 
 
 

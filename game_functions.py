@@ -82,18 +82,57 @@ def update_screen(ai_settings, screen, ship, aliens, bullets):
         #Отображение последнего прорисованного экрана.
         pygame.display.flip()
 
-def update_bullets(bullets):
+# def update_bullets(ai_settings, screen, ship, aliens, bullets):
+#         """Обновляет позиции пуль и уничтожает старые пули."""
+#          # Обновление позиций пуль.
+#         bullets.update()
+
+#         # Удаление  пуль, вышедших за край экрана.
+#         for bullet in bullets.copy():
+#                 if bullet.rect.bottom <= 0:
+#                         bullets.remove(bullet)
+#                 # Выводит количество пуль отображенных на экране в 
+#                 # терминальном окне. 
+#                 #print(len(bullets)) 
+#         # Проверка попаданий в пришельцев.
+#         # Когда пуля попадает в приш., програм. должна цзнать об этом. 
+#         # Для этого мы будем проверять коллизии сразу же после обновления позиции пули.
+#         # При обнаружении попадиния удалить пулю и пришельца.
+#         collisions = pygame.sprite.groupcollide(bullets, aliens, True, True)
+#         # Строка выше сначала перебирает все пули в группе bullets, 
+#         # а затем перебирает всех приш. в группе aliens.
+#         # Каждый раз, когда между прям.угол. пули и приш. обнар. перекрытие, 
+#         # groupcollide() добавляет пару "ключ-значение" в возвращаемый словарь.
+#         # Два аргумента True сообщ. Pygame, нужно ли удалять столкнувшиеся объукты: пулю и приш.
+#         # (чтобы созд. сверх мощн. пулю, можно передать первый аргумент False, а второй True.
+#         # Приш. в которых попадает пуля, будут исчезать, но все пули будут оставаться активными до верх. экрана)
+
+#         if len(aliens) == 0: # Программа проверяет пуста ли группа aliens
+#                 # Уничтожение существующих пуль и создание нового флота.
+#                 bullets.empty() # Если группа aliens пуста, 
+#                 #все сущ. пули удал. методом empty(), который удаляет все сущ. спрайты из группы.
+#                 create_fleet(ai_settings, screen, ship, aliens) #этот вызов заполняет экран приш.
+
+# Рефакторинг функции update_bullets()
+def update_bullets(ai_settings, screen, ship, aliens, bullets):
         """Обновляет позиции пуль и уничтожает старые пули."""
          # Обновление позиций пуль.
         bullets.update()
 
-        # Удаление  пуль, вышедших за край экрана.
+        # Уничтожение исчезнувших пуль. (вышедших за край экрана)
         for bullet in bullets.copy():
                 if bullet.rect.bottom <= 0:
                         bullets.remove(bullet)
-                # Выводит количество пуль отображенных на экране в 
-                # терминальном окне. 
-                #print(len(bullets))             
+                        check_bullet_alien_collisions(ai_settings, screen, ship, aliens, bullets)
+
+def check_bullet_alien_collisions(ai_settings, screen, ship, aliens, bullets):
+        """Обработка коллизий пуль с пришельцами."""
+        # Удаление пуль и пришельцев, участвующих в коллизиях.
+        collisions = pygame.sprite.groupcollide(bullets, aliens, True, True)
+        if len(aliens) == 0:
+                # Уничтожение сущ. пуль и создание нового флота.
+                bullets.empty()
+                create_fleet(ai_settings, screen, ship, aliens)
 
 def fire_bullet(ai_settings, screen, ship, bullets):
         """Выпускает пулю, если максимум еще не достигнут."""
@@ -105,7 +144,7 @@ def fire_bullet(ai_settings, screen, ship, bullets):
                 bullets.add(new_bullet)
 
 # def create_fleet(ai_settings, screen, aliens):
-#         """Создает флот пhишельцев."""
+#         """Создает флот пришельцев."""
 #         #Создание приш. и вычисление ко-ва приш. в ряду.
 #         # Интервал между соседними приш. равен одной ширине приш. 
 
