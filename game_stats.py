@@ -1,0 +1,19 @@
+class GameStats():
+    """Отслеживание статистики для игры Alien Invasion."""
+    def __init__(self, ai_settings):
+        """Инициализирует статистику."""
+        self.ai_settings = ai_settings
+        self.reset_stats()
+
+        # Игра Alien Invasion запускается в активном состоянии.
+        self.game_active = True
+
+    def reset_stats(self):
+        """Инициализирует статистику, изменяющуюся в ходе игры."""
+        self.ships_left = self.ai_settings.ship_limit
+        # На все время работы Alien Invasion будет созд. один экз. GameStats, 
+        # но часть статистики должна сбрасываться в начале каждой новой игры. 
+        # Для этого большая часть стат. будет иниц. в методе reset_stats() вместо __init__(). 
+        # Этот метод будет вызываться из __init__(), 
+        # чтобы стат. правильно иниц. при первом созд. экз. GameStats, 
+        # а метод reset_stats() будет вызываться в начале каждой новой игры.

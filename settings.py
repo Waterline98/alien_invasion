@@ -9,18 +9,21 @@ class Settings():
 
         # Настройки корабля.
         self.ship_speed_factor = 5
+        # кол-во доступных кораблей
+        self.ship_limit = 3
 
         # Параметры пули.
-        self.bullet_speed_factor = 1
+        self.bullet_speed_factor = 10
         self.bullet_width = 3
-        self.bullet_height = 15
+        self.bullet_height = 10
         self.bullet_color = (60, 60, 60)
         # Макс. допуст. кол-во пуль
         self.bullets_allowed = 100
 
         # Настройка флота пришельцев.
         self.alien_speed_factor = 1
-        self.fleet_drop_speed = 10
+        # Снижение
+        self.fleet_drop_speed = 100
         
         # fleet_direction = 1  обозначает движение вправо; а -1 влево.
         self.fleet_direction = 1

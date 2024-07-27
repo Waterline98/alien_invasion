@@ -1,5 +1,7 @@
 import sys
 
+from time import sleep
+
 import pygame
 
 from bullet import Bullet
@@ -235,16 +237,72 @@ def change_fleet_direction(ai_settings, aliens):
                 alien.rect.y += ai_settings.fleet_drop_speed
         ai_settings.fleet_direction *= -1
 
-def update_aliens(ai_settings, aliens):
+def ship_hit(ai_settings, stats, screen, ship, aliens, bullets):
+        """Обрабатывает столкновения корабля с пришельцем."""
+        if stats.ships_left > 0:
+                # Уменьшение ships_left.
+                stats.ships_left -= 1
+                # Очистка списков пришельцев и пуль.
+                aliens.empty()
+                bullets.empty()
+                # Создание нового флота и размещение корабля в центре.
+                create_fleet(ai_settings, screen, ship, aliens)
+                ship.center_ship()
+                # Пауза.
+                sleep(0.5)
+        else:
+                stats.game_active = False
+
+def check_aliens_bottom(ai_settings, stats, screen, ship, aliens, bullets):           
+#def check_aliens_bottom(ai_settings, screen, ship, aliens, bullets):
+        """Проверяет, добрались ли пришельцы до нижнего края экрана."""
+        screen_rect = screen.get_rect()
+        for alien in aliens.sprites():
+                if alien.rect.bottom >= screen_rect.bottom:
+                        # Проиходит то же, что при столкновении с кораблем.
+                        ship_hit(ai_settings, stats, screen, ship, aliens, bullets)
+                        #ship_hit(ai_settings, screen, ship, aliens, bullets)
+                        break
+
+def update_aliens(ai_settings, stats, screen, ship, aliens, bullets):
+#def update_aliens(ai_settings, ship, aliens):
         """
         Проверяет, достиг ли флот  края экрана,
-        после чего обновляет позиции всех приш. во флоте.
+        после чего обновляет позиции всех пришельцев во флоте.
+        Проверка коллизий "Пришелец-корабль"
         """
         check_fleet_edges(ai_settings, aliens)
 
-        aliens.update()
         # Исп. метод update() для группы aliens, 
         # что приводит к автомат. вызову метода update() каждого приш. 
+        aliens.update()
+
+        # Обнаружение колиизий пришельцев с кораблем. 
+        # Чтобы мы могли правильн обработать столкновения с пришельцами. 
+        # Коллизии "пришелец-корабль" проверяются немедленно 
+        # после обновления позиции каждого пришельца.
+
+        # Проверка коллизий "пришелец-корабль".
+        if pygame.sprite.spritecollideany(ship, aliens):
+                #print("Ship hit!!!")
+                ship_hit(ai_settings, stats, screen, ship, aliens, bullets)
+                #ship_hit(ai_settings, ship, aliens)
+                
+        # Метод spritecollideany() получает два аргуметна: спрайт и группу. 
+        # Метод пытается найти любой элемент группы, вступающий в коллизию со спрайтом, 
+        # и остнавливает цикл по группе сразу же после обнаружения столкнувшегося элемента. 
+        # В данном случае он перебирает группу aliens и 
+        # возвращает первого пришельца, столкнувшегося с кораблем. 
+
+        # Если не одна коллизия не обнаружена, spritecollideany() возвращает None, 
+        # и блок if не выполняется. Если же будет обнаружен пршелец, 
+        # столкнувшиися с кораблем, метод возвр. этого приш. и вып. блок if.
+
+        # Проверка пришельцев, добравшихся до нижнего края экрана.
+        check_aliens_bottom(ai_settings, stats, screen, ship, aliens, bullets)
+        #check_aliens_bottom(ai_settings, ship, aliens)
+        
+
 
 
 
