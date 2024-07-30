@@ -5,6 +5,7 @@ from settings import Settings
 from game_stats import GameStats 
 from ship import Ship
 from alien import Alien 
+from button import Button 
 import game_functions as gf
 
 
@@ -21,6 +22,12 @@ def run_game():
     #icon = pygame.image.load('icons/icon3.webp')
     #pygame.display.set_icon(icon)
     pygame.display.set_icon(pygame.image.load('icons/icon3.webp'))
+
+    # Создание кнопки Play.
+    # Прогр. импорт. класс Button и создает экземпл. play_button, 
+    # после чего передает play_button функцию update_screen(), 
+    # чтобы кнопка появлялась при обновлении экрана.
+    play_button = Button(ai_settings, screen, "Play")
 
     # Создание экземпляра для хранения игровой статистики.
     stats = GameStats(ai_settings)
@@ -41,13 +48,15 @@ def run_game():
     """Запуск основного цикла игры."""
     while True:
         # Добавляем метод update(), чтобы при каждом проходе цикла вызывался метод корабля.
-        gf.check_events(ai_settings, screen, ship, bullets)
+        gf.check_events(ai_settings, screen, stats, play_button, 
+                        ship, aliens, bullets)
         if stats.game_active:
             ship.update()
             gf.update_bullets(ai_settings, screen, ship, aliens, bullets)
             gf.update_aliens(ai_settings, stats, screen, ship, aliens, bullets)
             #gf.update_aliens(ai_settings, ship, aliens)
-        gf.update_screen(ai_settings, screen, ship, aliens, bullets)
+        gf.update_screen(ai_settings, screen, stats, ship, aliens, bullets, 
+                         play_button)
         # Основной цикл игры: 
         # Проверяет ввод, полученный от игрока. 
         # Обновляет козицию корабля. 
@@ -68,6 +77,5 @@ run_game()
 # реализация: см. game_functions.py функция update_bullets()
 
 
-# https://it.wikireading.ru/hGl5Ov9GuD
-# https://it.wikireading.ru/hO7I0bFWGj
+# https://it.wikireading.ru/hM4SWNGRad
 

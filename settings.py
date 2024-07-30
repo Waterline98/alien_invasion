@@ -22,7 +22,7 @@ class Settings():
 
         # Настройка флота пришельцев.
         self.alien_speed_factor = 1
-        # Снижение
+        # Снижение флота пришельцев
         self.fleet_drop_speed = 100
         
         # fleet_direction = 1  обозначает движение вправо; а -1 влево.

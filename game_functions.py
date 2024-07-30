@@ -49,8 +49,11 @@ def check_keyup_events(event, ship):
                 ship.moving_right = False
         elif event.key == pygame.K_LEFT:
                 ship.moving_left = False
+        #elif event.key == pygame.K_SPACE:
+                #fire_bullet(ai_settings, screen, ship, bullets)
+        
 
-def check_events(ai_settings, screen, ship, bullets):
+def check_events(ai_settings, screen, stats, play_button, ship, aliens, bullets):
         """Обрабатывает нажатия клавиш и события мыши."""
         for event in pygame.event.get():
                 if event.type == pygame.QUIT:
@@ -61,8 +64,41 @@ def check_events(ai_settings, screen, ship, bullets):
                         check_keyup_events(event, ship)
                 elif event.type == pygame.KEYDOWN:
                         check_keydown_events(event, ai_settings, screen, ship, bullets)
+                # Обновленное определение check_events() получает параметр stats и play_button. 
+                # Параметр stats будет исп. для обращения в флагу game_active, 
+                # а play_button - для проверки того, была ли нажата кнопка Play.
 
-def update_screen(ai_settings, screen, ship, aliens, bullets):
+# Pygame обнаруж. событие MOUSEBUTTONDOWN, когда игрок щелкает в любой точке экрана. 
+# Для того, чтобы игра реагировала только на щелчки кнопки Play - мы будем исп. 
+# метод pygame.mouse.get_pos(), который возвращает  кортеж с координатами Х и У точки щелчка. 
+# Эти значения передаются функции check_play_button(), которая использует метод collidepoint() 
+# для проверки того, находится ли точка щелчка в пределах области, определяемой прям.кнопки Play. 
+# Если точка находится в пределах кнопки, флаг game_active 
+# переводится в состоянии True, и игра начинается.
+                elif event.type == pygame.MOUSEBUTTONDOWN:
+                        mouse_x, mouse_y = pygame.mouse.get_pos()
+                        check_play_button(ai_settings, screen, stats, play_button,
+                                           ship, aliens, bullets, mouse_x, mouse_y)
+
+def check_play_button(ai_settings, screen, stats, play_button,
+                      ship, aliens, bullets, mouse_x, mouse_y):
+        """Запускает новую игру при нажатии кнопки Play."""
+        if play_button.rect.collidepoint(mouse_x, mouse_y):
+                # Сброс игровой статистики.
+                stats.reset_stats()
+                stats.game_active = True
+                # Очистка списков пришельцев и пуль.
+                aliens.empty()
+                bullets.empty()
+
+                # Создание нового флота и размещение кораблей в центре.
+                create_fleet(ai_settings, screen, ship, aliens)
+                ship.center_ship()
+
+
+
+def update_screen(ai_settings, screen, stats, ship, aliens, 
+                  bullets, play_button):
         """Обновляет изображения на экране и отображает новый экран."""
         screen.fill(ai_settings.bg_color)
 
@@ -80,8 +116,15 @@ def update_screen(ai_settings, screen, ship, aliens, bullets):
         # каждый элемент  группы в позиции, определ. его атрибутом rect.
         # Вызов ниже рисует каждого приш. в группе на экране.
         aliens.draw(screen)
+
+        # Кнопка Play отображается в том случае, если игра неактивна.
+        # Чтобы кнопка Play не закрывалась другими элементами экрана, 
+        # мы отображаем ее после всех остальных игровых элементов, 
+        # но перед переключением на новый экран. 
+        if not stats.game_active:
+                play_button.draw_button()
                 
-        #Отображение последнего прорисованного экрана.
+        # Отображение последнего прорисованного экрана.
         pygame.display.flip()
 
 # def update_bullets(ai_settings, screen, ship, aliens, bullets):
