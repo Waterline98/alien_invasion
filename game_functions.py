@@ -83,7 +83,19 @@ def check_events(ai_settings, screen, stats, play_button, ship, aliens, bullets)
 def check_play_button(ai_settings, screen, stats, play_button,
                       ship, aliens, bullets, mouse_x, mouse_y):
         """Запускает новую игру при нажатии кнопки Play."""
-        if play_button.rect.collidepoint(mouse_x, mouse_y):
+        # Флаг button_clicked содержит знач. True или False. 
+        # Игра перезапускается только если польз. нажал кнопку Play, 
+        # игра не активна в данный момент.
+        button_clicked = play_button.rect.collidepoint(mouse_x, mouse_y)
+        if button_clicked and not stats.game_active:
+        # притянут класс Button, прямоуг, и метод который проверяет, 
+        # что щелчек в этом прямоугольнике - запускает новую игру при нажатии кнопки Play
+        #if play_button.rect.collidepoint(mouse_x, mouse_y):
+                # Указатель мыши скрывается. 
+                # Вызов set_visible() со значением False приказ. 
+                # Python скрыть указатель, когда он находится над окном игры. 
+                # Незабыть вернуть указатель мыши когда игра будет не активной см. строку 309
+                pygame.mouse.set_visible(False)
                 # Сброс игровой статистики.
                 stats.reset_stats()
                 stats.game_active = True
@@ -295,6 +307,8 @@ def ship_hit(ai_settings, stats, screen, ship, aliens, bullets):
                 sleep(0.5)
         else:
                 stats.game_active = False
+                # Когда игра стан. неактивной указатель мыши появляется
+                pygame.mouse.set_visible(True)
 
 def check_aliens_bottom(ai_settings, stats, screen, ship, aliens, bullets):           
 #def check_aliens_bottom(ai_settings, screen, ship, aliens, bullets):
