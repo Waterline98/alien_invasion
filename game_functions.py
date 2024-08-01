@@ -29,7 +29,7 @@ from alien import Alien
 #                  ship.moving_left = False 
 
 # Рефакторинг check_events(). Выделяем две функции KEYDOWN  и KEYUP             
-def check_keydown_events(event, ai_settings,screen, ship, bullets):
+def check_keydown_events(event, ai_settings,screen, stats, ship, aliens, bullets):
         """Реагирует на нажатие клавиш."""
         if event.key == pygame.K_RIGHT:
                 ship.moving_right = True
@@ -39,19 +39,20 @@ def check_keydown_events(event, ai_settings,screen, ship, bullets):
                 fire_bullet(ai_settings, screen, ship, bullets)
         elif event.key == pygame.K_q:
                 sys.exit()
+        # При нажатии клавиши "р" игра запускается заново.Если игра не активна.
+        elif event.key == pygame.K_p:
+                if not stats.game_active:
+                        start_game(ai_settings, screen, stats, ship, aliens, bullets)
 
-                
-
-
-def check_keyup_events(event, ship):
+#def check_keyup_events(event, ship):
+def check_keyup_events(event, ship,ai_settings, screen, bullets):      
         """Реагирует на отпускание клавиш."""
         if event.key == pygame.K_RIGHT:
                 ship.moving_right = False
         elif event.key == pygame.K_LEFT:
                 ship.moving_left = False
-        #elif event.key == pygame.K_SPACE:
-                #fire_bullet(ai_settings, screen, ship, bullets)
-        
+        elif event.key == pygame.K_SPACE:
+                fire_bullet(ai_settings, screen, ship, bullets)
 
 def check_events(ai_settings, screen, stats, play_button, ship, aliens, bullets):
         """Обрабатывает нажатия клавиш и события мыши."""
@@ -59,11 +60,12 @@ def check_events(ai_settings, screen, stats, play_button, ship, aliens, bullets)
                 if event.type == pygame.QUIT:
                         sys.exit()
                 elif event.type == pygame.KEYDOWN:
-                        check_keydown_events(event, ai_settings, screen, ship, bullets)
+                        check_keydown_events(event, ai_settings,screen, stats, ship, aliens, bullets)
                 elif event.type == pygame.KEYUP:
-                        check_keyup_events(event, ship)
+                        #check_keyup_events(event, ship)
+                        check_keyup_events(event, ship, ai_settings, screen, bullets) 
                 elif event.type == pygame.KEYDOWN:
-                        check_keydown_events(event, ai_settings, screen, ship, bullets)
+                        check_keydown_events(event, ai_settings,screen, stats, ship, aliens, bullets)
                 # Обновленное определение check_events() получает параметр stats и play_button. 
                 # Параметр stats будет исп. для обращения в флагу game_active, 
                 # а play_button - для проверки того, была ли нажата кнопка Play.
@@ -80,6 +82,24 @@ def check_events(ai_settings, screen, stats, play_button, ship, aliens, bullets)
                         check_play_button(ai_settings, screen, stats, play_button,
                                            ship, aliens, bullets, mouse_x, mouse_y)
 
+def start_game(ai_settings, screen, stats, ship, aliens, bullets):
+        """Запускает новую игру."""
+        # Указатель мыши скрывается. 
+        # Вызов set_visible() со значением False приказ. 
+        # Python скрыть указатель, когда он находится над окном игры. 
+        # Незабыть вернуть указатель мыши когда игра будет не активной см. строку 309
+        pygame.mouse.set_visible(False)
+        # Сброс игровой статистики.
+        stats.reset_stats()
+        stats.game_active = True
+        # Очистка списков пришельцев и пуль.
+        aliens.empty()
+        bullets.empty()
+
+        # Создание нового флота и размещение кораблей в центре.
+        create_fleet(ai_settings, screen, ship, aliens)
+        ship.center_ship()
+
 def check_play_button(ai_settings, screen, stats, play_button,
                       ship, aliens, bullets, mouse_x, mouse_y):
         """Запускает новую игру при нажатии кнопки Play."""
@@ -88,24 +108,27 @@ def check_play_button(ai_settings, screen, stats, play_button,
         # игра не активна в данный момент.
         button_clicked = play_button.rect.collidepoint(mouse_x, mouse_y)
         if button_clicked and not stats.game_active:
-        # притянут класс Button, прямоуг, и метод который проверяет, 
-        # что щелчек в этом прямоугольнике - запускает новую игру при нажатии кнопки Play
-        #if play_button.rect.collidepoint(mouse_x, mouse_y):
-                # Указатель мыши скрывается. 
-                # Вызов set_visible() со значением False приказ. 
-                # Python скрыть указатель, когда он находится над окном игры. 
-                # Незабыть вернуть указатель мыши когда игра будет не активной см. строку 309
-                pygame.mouse.set_visible(False)
-                # Сброс игровой статистики.
-                stats.reset_stats()
-                stats.game_active = True
-                # Очистка списков пришельцев и пуль.
-                aliens.empty()
-                bullets.empty()
+                start_game(ai_settings, screen, stats, ship, aliens, bullets)
 
-                # Создание нового флота и размещение кораблей в центре.
-                create_fleet(ai_settings, screen, ship, aliens)
-                ship.center_ship()
+# Рефакторинг кода ниже. Перенесен в функцию start_game()
+        # # притянут класс Button, прямоуг, и метод который проверяет, 
+        # # что щелчек в этом прямоугольнике - запускает новую игру при нажатии кнопки Play
+        # #if play_button.rect.collidepoint(mouse_x, mouse_y):
+        #         # Указатель мыши скрывается. 
+        #         # Вызов set_visible() со значением False приказ. 
+        #         # Python скрыть указатель, когда он находится над окном игры. 
+        #         # Незабыть вернуть указатель мыши когда игра будет не активной см. строку 309
+        #         pygame.mouse.set_visible(False)
+        #         # Сброс игровой статистики.
+        #         stats.reset_stats()
+        #         stats.game_active = True
+        #         # Очистка списков пришельцев и пуль.
+        #         aliens.empty()
+        #         bullets.empty()
+
+        #         # Создание нового флота и размещение кораблей в центре.
+        #         create_fleet(ai_settings, screen, ship, aliens)
+        #         ship.center_ship()
 
 
 
