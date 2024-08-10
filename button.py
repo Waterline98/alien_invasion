@@ -12,7 +12,7 @@ class Button():
 
         # Назначение размеров и свойств кнопок.
         self.width, self.height = 200, 50
-        self.button_color = (0, 255, 0)
+        self.button_color = (36, 18, 54)
         self.text_color = (255, 255, 255)
         # Подготовка атрибута font для вывода текста. 
         # Аргумент None сообщ, что для выводв текста 

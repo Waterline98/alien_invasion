@@ -1,3 +1,5 @@
+import pygame
+
 class Settings():
     """Класс для хранения всех настроек игры Alien Invasion."""
     def __init__(self):
@@ -5,7 +7,13 @@ class Settings():
         # Параметры экраны
         self.screen_width = 1500
         self.screen_height = 800
-        self.bg_color = (230, 230, 230)
+        # Экран сплошной фон определенного цвета.
+        #self.bg_color = (230, 230, 230)
+
+        # Экран с определенной картинкой. 
+        # Добавляем изменения в game_functions.py в def update_screen() 
+        #self.fon = pygame.image.load('images_space/space2.webp') # 1500x800
+        self.fon = pygame.image.load('images_space/space.webp') # 1500x800
 
         # Настройки корабля.
         self.ship_speed_factor = 5
@@ -16,7 +24,7 @@ class Settings():
         self.bullet_speed_factor = 5
         self.bullet_width = 3
         self.bullet_height = 10
-        self.bullet_color = (60, 60, 60)
+        self.bullet_color = (255, 255, 0)
         # Макс. допуст. кол-во пуль
         self.bullets_allowed = 10
 

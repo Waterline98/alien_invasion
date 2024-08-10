@@ -21,7 +21,9 @@ def run_game():
 
     #icon = pygame.image.load('icons/icon3.webp')
     #pygame.display.set_icon(icon)
-    pygame.display.set_icon(pygame.image.load('icons/icon3.webp'))
+    #pygame.display.set_icon(pygame.image.load('icons/icon.png'))
+    #pygame.display.set_icon(pygame.image.load('icons/icon3.webp'))
+    pygame.display.set_icon(pygame.image.load('icons/icon.jpg'))
 
     # Создание кнопки Play.
     # Прогр. импорт. класс Button и создает экземпл. play_button, 

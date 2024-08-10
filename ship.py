@@ -11,13 +11,21 @@ class Ship():
     
 
         #Загружает изображение корабля и получение прямоугольник.
-        #self.image = pygame.image.load('images/ship5.png')
-        self.image = pygame.image.load('images_ship/ship0.webp')
+        self.image = pygame.image.load('images_ship/ship.png')
+        #self.image = pygame.image.load('images_ship/ship0.webp')
         self.rect = self.image.get_rect()
         self.screen_rect = screen.get_rect()
-        # Каждый новый корабль появляется у нижнего края экрана.
+        # Каждый новый корабль появляется: 
+        # По оси Х - в центре.
         self.rect.centerx = self.screen_rect.centerx
-        self.rect.bottom = self.screen_rect.bottom
+        # Низ корабля равен низу экрана.
+        #self.rect.bottom = self.screen_rect.bottom
+        
+        # По оси У - высота экрана минус высота корабля и минус 40 пикселей. 
+        # Корабль появляется с низу, немного отступив от края.
+        self.rect.y = self.ai_settings.screen_height - self.rect.height - 40
+        #self.rect.y = ai_settings.screen_height - self.rect.height - 50
+        
 
         # Сохранение вещественной координаты центра корабля.
         # float преобразует значения self.rect.centerx в вещественный формат

@@ -10,7 +10,8 @@ class Alien(Sprite):
         self.screen = screen
         self.ai_settings = ai_settings
         # Загрузка изображения пришельца и назначение атрибута rect.
-        self.image = pygame.image.load('images_alien_ship/as.png')
+        #self.image = pygame.image.load('images_alien_ship/as.png')
+        self.image = pygame.image.load('images_alien_ship/alien_ship.png')
         self.rect = self.image.get_rect()
 
         #self.image_2 = pygame.image.load('images_alien_ship/as2.png')

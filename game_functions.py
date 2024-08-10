@@ -135,7 +135,8 @@ def check_play_button(ai_settings, screen, stats, play_button,
 def update_screen(ai_settings, screen, stats, ship, aliens, 
                   bullets, play_button):
         """Обновляет изображения на экране и отображает новый экран."""
-        screen.fill(ai_settings.bg_color)
+        #screen.fill(ai_settings.bg_color)
+        screen.blit(ai_settings.fon,(0,0))
 
         #Все пули ваводятся позади изображений корабля и пришельцев.
         for bullet in bullets.sprites():
