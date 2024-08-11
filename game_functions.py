@@ -96,6 +96,9 @@ def start_game(ai_settings, screen, stats, ship, aliens, bullets):
         aliens.empty()
         bullets.empty()
 
+        # Сброс настроек скорости на 1 уровень.
+        ai_settings.initialize_dynamic_settings()
+
         # Создание нового флота и размещение кораблей в центре.
         create_fleet(ai_settings, screen, ship, aliens)
         ship.center_ship()
@@ -108,6 +111,7 @@ def check_play_button(ai_settings, screen, stats, play_button,
         # игра не активна в данный момент.
         button_clicked = play_button.rect.collidepoint(mouse_x, mouse_y)
         if button_clicked and not stats.game_active:
+                # Сброс игровой статистики.
                 start_game(ai_settings, screen, stats, ship, aliens, bullets)
 
 # Рефакторинг кода ниже. Перенесен в функцию start_game()
@@ -211,8 +215,9 @@ def check_bullet_alien_collisions(ai_settings, screen, ship, aliens, bullets):
         # Удаление пуль и пришельцев, участвующих в коллизиях.
         collisions = pygame.sprite.groupcollide(bullets, aliens, True, True)
         if len(aliens) == 0:
-                # Уничтожение сущ. пуль и создание нового флота.
+                # Уничтожение сущ. пуль, повышение скорости, создание нового флота.
                 bullets.empty()
+                ai_settings.increase_speed()
                 create_fleet(ai_settings, screen, ship, aliens)
 
 def fire_bullet(ai_settings, screen, ship, bullets):

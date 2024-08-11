@@ -16,12 +16,12 @@ class Settings():
         self.fon = pygame.image.load('images_space/space.webp') # 1500x800
 
         # Настройки корабля.
-        self.ship_speed_factor = 5
+        #self.ship_speed_factor = 5 перенесен в initialize_dynamic_settings()
         # кол-во доступных кораблей
         self.ship_limit = 2
 
         # Параметры пули.
-        self.bullet_speed_factor = 5
+        #self.bullet_speed_factor = 5 #перенесен в initialize_dynamic_settings()
         self.bullet_width = 3
         self.bullet_height = 10
         self.bullet_color = (255, 255, 0)
@@ -29,11 +29,33 @@ class Settings():
         self.bullets_allowed = 10
 
         # Настройка флота пришельцев.
-        self.alien_speed_factor = 1
+        #self.alien_speed_factor = 1 перенесен в initialize_dynamic_settings()
         # Снижение флота пришельцев
         self.fleet_drop_speed = 10
-        
         # fleet_direction = 1  обозначает движение вправо; а -1 влево.
-        self.fleet_direction = 1
+        #self.fleet_direction = 1 перенесен в initialize_dynamic_settings() 
         
+        # Темп ускорения игры.
+        self.speedup_scale = 1.1
+        # Вызов, инициал. значения атрибутов, которые должны изменятся в ходе игры.
+        self.initialize_dynamic_settings()
+
+    def initialize_dynamic_settings(self):
+        """Инициализирует настройки, изменяющиеся в ходе игры."""
+        self.ship_speed_factor = 1.5
+        self.bullet_speed_factor = 3
+        self.alien_speed_factor = 1
+        # fleet_direction = 1 обозначает движение вправо; а -1 влево.
+        self.fleet_direction = 1
+
+    def increase_speed(self):
+        """Увеличивает настройки скорости."""
+        self.ship_speed_factor *= self.speedup_scale
+        self.bullet_speed_factor *= self.speedup_scale
+        self.alien_speed_factor *= self.speedup_scale
+
+
+
+
+
 
