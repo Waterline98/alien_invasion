@@ -1,9 +1,12 @@
 import pygame
+from pygame.sprite import Sprite
 
-class Ship():
+class Ship(Sprite): # Импортировали Sprite, объявили о наследовании Ship от Sprite
     """Класс для управлением кораблем."""
     def __init__(self, ai_settings, screen):
         """Инициализирует корабль и задает его начальную позицию."""
+        super(Ship, self).__init__() # Вызываем super() в начале __init__()
+
         self.screen = screen
         # Добавляем параметр,чтобы для корабля была доступна величина его сорости
         # Преобразуем в атрибут для использ. в update()

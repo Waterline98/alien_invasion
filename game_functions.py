@@ -54,7 +54,7 @@ def check_keyup_events(event, ship,ai_settings, screen, bullets):
         elif event.key == pygame.K_SPACE:
                 fire_bullet(ai_settings, screen, ship, bullets)
 
-def check_events(ai_settings, screen, stats, sb, play_button, ship, aliens, bullets): # Удален аргумент sb
+def check_events(ai_settings, screen, stats, sb, play_button, ship, aliens, bullets): 
         """Обрабатывает нажатия клавиш и события мыши."""
         for event in pygame.event.get():
                 if event.type == pygame.QUIT:
@@ -80,9 +80,9 @@ def check_events(ai_settings, screen, stats, sb, play_button, ship, aliens, bull
                 elif event.type == pygame.MOUSEBUTTONDOWN:
                         mouse_x, mouse_y = pygame.mouse.get_pos()
                         check_play_button(ai_settings, screen, stats, sb, play_button,
-                                           ship, aliens, bullets, mouse_x, mouse_y) # Удален аргумент sb
+                                           ship, aliens, bullets, mouse_x, mouse_y) 
 
-def start_game(ai_settings, screen, stats, sb, ship, aliens, bullets): # Удален аргумент sb
+def start_game(ai_settings, screen, stats, sb, ship, aliens, bullets): 
         """Запускает новую игру при нажатии кнопки Play."""
         # Указатель мыши скрывается. 
         # Вызов set_visible() со значением False приказ. 
@@ -93,10 +93,12 @@ def start_game(ai_settings, screen, stats, sb, ship, aliens, bullets): # Уда�
         stats.reset_stats()
         stats.game_active = True
 
-        # Сброс изображений счетов и уровня.               Закомментированно 
+        # Сброс изображений счетов и уровня.               
         sb.prep_score()
         sb.prep_high_score()
         sb.prep_level()
+        # Отрисовка кораблей оставвшихся у игрока.
+        sb.prep_ships()
 
         # Очистка списков пришельцев и пуль.
         aliens.empty()
@@ -109,7 +111,7 @@ def start_game(ai_settings, screen, stats, sb, ship, aliens, bullets): # Уда�
         create_fleet(ai_settings, screen, ship, aliens)
         ship.center_ship()
 
-def check_play_button(ai_settings, screen, stats, sb, play_button, # Удален аргумент sb
+def check_play_button(ai_settings, screen, stats, sb, play_button, 
                       ship, aliens, bullets, mouse_x, mouse_y):
         """Запускает новую игру при нажатии кнопки Play."""
         # Флаг button_clicked содержит знач. True или False. 
@@ -118,7 +120,7 @@ def check_play_button(ai_settings, screen, stats, sb, play_button, # Удале�
         button_clicked = play_button.rect.collidepoint(mouse_x, mouse_y)
         if button_clicked and not stats.game_active:
                 # Сброс игровой статистики.
-                start_game(ai_settings, screen, stats, sb, ship, aliens, bullets)# Удален аргумент sb
+                start_game(ai_settings, screen, stats, sb, ship, aliens, bullets)
 
 # Рефакторинг кода ниже. Перенесен в функцию start_game()
         # # притянут класс Button, прямоуг, и метод который проверяет, 
@@ -348,11 +350,13 @@ def change_fleet_direction(ai_settings, aliens):
                 alien.rect.y += ai_settings.fleet_drop_speed
         ai_settings.fleet_direction *= -1
 
-def ship_hit(ai_settings, stats, screen, ship, aliens, bullets):
+def ship_hit(ai_settings, screen, stats, sb, ship, aliens, bullets):
         """Обрабатывает столкновения корабля с пришельцем."""
         if stats.ships_left > 0:
                 # Уменьшение ships_left.
                 stats.ships_left -= 1
+                # Обновление игровой информации.(о кол-ве кораблей у игрока)
+                sb.prep_ships()
                 # Очистка списков пришельцев и пуль.
                 aliens.empty()
                 bullets.empty()
@@ -366,18 +370,18 @@ def ship_hit(ai_settings, stats, screen, ship, aliens, bullets):
                 # Когда игра стан. неактивной указатель мыши появляется
                 pygame.mouse.set_visible(True)
 
-def check_aliens_bottom(ai_settings, stats, screen, ship, aliens, bullets):           
+def check_aliens_bottom(ai_settings, screen, stats, sb, ship, aliens, bullets):           
 #def check_aliens_bottom(ai_settings, screen, ship, aliens, bullets):
         """Проверяет, добрались ли пришельцы до нижнего края экрана."""
         screen_rect = screen.get_rect()
         for alien in aliens.sprites():
                 if alien.rect.bottom >= screen_rect.bottom:
                         # Проиходит то же, что при столкновении с кораблем.
-                        ship_hit(ai_settings, stats, screen, ship, aliens, bullets)
+                        ship_hit(ai_settings, screen, stats, sb, ship, aliens, bullets)
                         #ship_hit(ai_settings, screen, ship, aliens, bullets)
                         break
 
-def update_aliens(ai_settings, stats, screen, ship, aliens, bullets):
+def update_aliens(ai_settings, screen, stats, sb, ship, aliens, bullets):
 #def update_aliens(ai_settings, ship, aliens):
         """
         Проверяет, достиг ли флот  края экрана,
@@ -398,7 +402,7 @@ def update_aliens(ai_settings, stats, screen, ship, aliens, bullets):
         # Проверка коллизий "пришелец-корабль".
         if pygame.sprite.spritecollideany(ship, aliens):
                 #print("Ship hit!!!")
-                ship_hit(ai_settings, stats, screen, ship, aliens, bullets)
+                ship_hit(ai_settings, screen, stats, sb, ship, aliens, bullets)
                 #ship_hit(ai_settings, ship, aliens)
                 
         # Метод spritecollideany() получает два аргуметна: спрайт и группу. 
@@ -412,7 +416,7 @@ def update_aliens(ai_settings, stats, screen, ship, aliens, bullets):
         # столкнувшиися с кораблем, метод возвр. этого приш. и вып. блок if.
 
         # Проверка пришельцев, добравшихся до нижнего края экрана.
-        check_aliens_bottom(ai_settings, stats, screen, ship, aliens, bullets)
+        check_aliens_bottom(ai_settings, screen, stats, sb, ship, aliens, bullets)
         #check_aliens_bottom(ai_settings, ship, aliens)
         
 def check_high_score(stats, sb):

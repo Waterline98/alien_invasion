@@ -1,4 +1,7 @@
 import pygame.font
+from pygame.sprite import Group # Мы собираемся создать группу кораблей.
+from ship import Ship
+
 
 class Scoreboard():
     """Класс для вывода игровой информации."""
@@ -20,6 +23,9 @@ class Scoreboard():
         self.prep_high_score()
         # Уровень.
         self.prep_level()
+        # Количество оставшихся кораблей у игрока. (вызывается после prep_level)
+        self.prep_ships()
+
 
     def prep_score(self):
         """Преобразует текущий счет в графическое изображение."""
@@ -51,8 +57,10 @@ class Scoreboard():
         self.screen.blit(self.score_image, self.score_rect)
         # Выводит рекордный счет на экран.
         self.screen.blit(self.high_score_image, self.high_score_rect)
-        # Уровень.
+        # Вывод Уровеня.
         self.screen.blit(self.level_image, self.level_rect)
+        # Вывод кораблей, оставшихся у игрока на экран. Метод draw() для группы
+        self.ships.draw(self.screen)
 
     def prep_high_score(self):
         """Преобразует рекордный счет в графическое изображение."""
@@ -80,3 +88,14 @@ class Scoreboard():
         self.level_rect.right = self.score_rect.right
         # Атрибут top сдвигается на 10 пикселей ниже нижнего края изобр.
         self.level_rect.top = self.score_rect.bottom + 10
+
+    def prep_ships(self):
+        """Сообщает количество оставшихся кораблей у игрока."""
+        # Пустая группа для хранения кораблей
+        self.ships = Group()
+        # Цикл повторяется по одному разу для каждого корабля из stats.ships_left
+        for ship_number in range(self.stats.ships_left):
+            ship = Ship(self.ai_settings, self.screen)
+            ship.rect.x = 10 + ship_number*ship.rect.width
+            ship.rect.y = 10
+            self.ships.add(ship)
