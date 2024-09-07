@@ -54,7 +54,7 @@ def check_keyup_events(event, ship,ai_settings, screen, bullets):
         elif event.key == pygame.K_SPACE:
                 fire_bullet(ai_settings, screen, ship, bullets)
 
-def check_events(ai_settings, screen, stats, play_button, ship, aliens, bullets):
+def check_events(ai_settings, screen, stats, sb, play_button, ship, aliens, bullets):
         """Обрабатывает нажатия клавиш и события мыши."""
         for event in pygame.event.get():
                 if event.type == pygame.QUIT:
@@ -79,10 +79,10 @@ def check_events(ai_settings, screen, stats, play_button, ship, aliens, bullets)
 # переводится в состоянии True, и игра начинается.
                 elif event.type == pygame.MOUSEBUTTONDOWN:
                         mouse_x, mouse_y = pygame.mouse.get_pos()
-                        check_play_button(ai_settings, screen, stats, play_button,
-                                           ship, aliens, bullets, mouse_x, mouse_y)
+                        check_play_button(ai_settings, screen, sb, stats, play_button,
+                                           ship, aliens, bullets, mouse_x, mouse_y) # Удален аргумент sb
 
-def start_game(ai_settings, screen, stats, ship, aliens, bullets):
+def start_game(ai_settings, screen, stats, sb, ship, aliens, bullets):
         """Запускает новую игру."""
         # Указатель мыши скрывается. 
         # Вызов set_visible() со значением False приказ. 
@@ -92,6 +92,11 @@ def start_game(ai_settings, screen, stats, ship, aliens, bullets):
         # Сброс игровой статистики.
         stats.reset_stats()
         stats.game_active = True
+
+        # Сброс изображений счетов и уровня.
+        sb.prep_score()
+        sb.prep_high_score()
+        sb.prep_level()
         # Очистка списков пришельцев и пуль.
         aliens.empty()
         bullets.empty()
@@ -103,7 +108,7 @@ def start_game(ai_settings, screen, stats, ship, aliens, bullets):
         create_fleet(ai_settings, screen, ship, aliens)
         ship.center_ship()
 
-def check_play_button(ai_settings, screen, stats, play_button,
+def check_play_button(ai_settings, screen, stats, sb, play_button,
                       ship, aliens, bullets, mouse_x, mouse_y):
         """Запускает новую игру при нажатии кнопки Play."""
         # Флаг button_clicked содержит знач. True или False. 
@@ -112,7 +117,7 @@ def check_play_button(ai_settings, screen, stats, play_button,
         button_clicked = play_button.rect.collidepoint(mouse_x, mouse_y)
         if button_clicked and not stats.game_active:
                 # Сброс игровой статистики.
-                start_game(ai_settings, screen, stats, ship, aliens, bullets)
+                start_game(ai_settings, screen, stats, sb, ship, aliens, bullets)
 
 # Рефакторинг кода ниже. Перенесен в функцию start_game()
         # # притянут класс Button, прямоуг, и метод который проверяет, 
@@ -136,7 +141,7 @@ def check_play_button(ai_settings, screen, stats, play_button,
 
 
 
-def update_screen(ai_settings, screen, stats, ship, aliens, 
+def update_screen(ai_settings, screen, stats, sb, ship, aliens, 
                   bullets, play_button):
         """Обновляет изображения на экране и отображает новый экран."""
         #screen.fill(ai_settings.bg_color)
@@ -157,6 +162,9 @@ def update_screen(ai_settings, screen, stats, ship, aliens,
         # Вызов ниже рисует каждого приш. в группе на экране.
         aliens.draw(screen)
 
+        # Вывод счета.
+        sb.show_score()
+        
         # Кнопка Play отображается в том случае, если игра неактивна.
         # Чтобы кнопка Play не закрывалась другими элементами экрана, 
         # мы отображаем ее после всех остальных игровых элементов, 
@@ -199,7 +207,7 @@ def update_screen(ai_settings, screen, stats, ship, aliens,
 #                 create_fleet(ai_settings, screen, ship, aliens) #этот вызов заполняет экран приш.
 
 # Рефакторинг функции update_bullets()
-def update_bullets(ai_settings, screen, ship, aliens, bullets):
+def update_bullets(ai_settings, screen, stats, sb, ship, aliens, bullets):
         """Обновляет позиции пуль и уничтожает старые пули."""
          # Обновление позиций пуль.
         bullets.update()
@@ -208,16 +216,34 @@ def update_bullets(ai_settings, screen, ship, aliens, bullets):
         for bullet in bullets.copy():
                 if bullet.rect.bottom <= 0:
                         bullets.remove(bullet)
-                        check_bullet_alien_collisions(ai_settings, screen, ship, aliens, bullets)
+                        check_bullet_alien_collisions(ai_settings, screen, stats, sb, ship, aliens, bullets)
 
-def check_bullet_alien_collisions(ai_settings, screen, ship, aliens, bullets):
+def check_bullet_alien_collisions(ai_settings, screen, stats, sb, ship, aliens, bullets):
         """Обработка коллизий пуль с пришельцами."""
         # Удаление пуль и пришельцев, участвующих в коллизиях.
         collisions = pygame.sprite.groupcollide(bullets, aliens, True, True)
+        # При попадании пули в приш. Pygame возвр. словарь collisions. 
+        # Прогр. пров.сущ. ли словарь, и если сущ. - очки приш. доб. в счет.
+        if collisions:
+                # Словарь collisions определен, прогр. перебирает все значения в словаре collisiions. 
+                # (каждое значение предст. собой список приш.  в которых попала одна пуля) 
+                # Стоимость каждого приш. умнож. на кол-во приш. в списке, результ. приб. к текущ. счету.
+                for aliens in collisions.values():
+                        stats.score += ai_settings.alien_points * len(aliens)
+                # Вызов создает новое изобр. для обновл. счета.
+                sb.prep_score()
+                check_high_score(stats, sb)
+        
         if len(aliens) == 0:
+                # Если весь флот уничтожен, начинается следующий уровень.
                 # Уничтожение сущ. пуль, повышение скорости, создание нового флота.
                 bullets.empty()
                 ai_settings.increase_speed()
+
+                # Увеличение уровня.
+                stats.level += 1
+                sb.prep_level()
+
                 create_fleet(ai_settings, screen, ship, aliens)
 
 def fire_bullet(ai_settings, screen, ship, bullets):
@@ -388,6 +414,13 @@ def update_aliens(ai_settings, stats, screen, ship, aliens, bullets):
         check_aliens_bottom(ai_settings, stats, screen, ship, aliens, bullets)
         #check_aliens_bottom(ai_settings, ship, aliens)
         
+def check_high_score(stats, sb):
+        """Проверяет, появился ли новый рекорд."""
+        if stats.score > stats.high_score:
+                stats.high_score = stats.score
+                sb.prep_high_score()
+        # Функция check_high_score() должна вызываться при каждом попадании в 
+        # пришельца после обновл. счета в check_bullet_alien_collisions()
 
 
 

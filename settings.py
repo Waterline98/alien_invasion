@@ -8,7 +8,7 @@ class Settings():
         self.screen_width = 1500
         self.screen_height = 800
         # Экран сплошной фон определенного цвета.
-        #self.bg_color = (230, 230, 230)
+        self.bg_color = (0, 0, 0)
 
         # Экран с определенной картинкой. 
         # Добавляем изменения в game_functions.py в def update_screen() 
@@ -37,6 +37,9 @@ class Settings():
         
         # Темп ускорения игры.
         self.speedup_scale = 1.1
+        # Темп роста стоимости пришельцев.
+        self.score_scale = 1.5
+
         # Вызов, инициал. значения атрибутов, которые должны изменятся в ходе игры.
         self.initialize_dynamic_settings()
 
@@ -47,12 +50,19 @@ class Settings():
         self.alien_speed_factor = 1
         # fleet_direction = 1 обозначает движение вправо; а -1 влево.
         self.fleet_direction = 1
+        # Подсчет очков
+        self.alien_points = 3
 
     def increase_speed(self):
         """Увеличивает настройки скорости."""
         self.ship_speed_factor *= self.speedup_scale
         self.bullet_speed_factor *= self.speedup_scale
         self.alien_speed_factor *= self.speedup_scale
+        # int() для того чтобы счет возрастал на целое кол-во очков.
+        self.alien_points = int(self.alien_points * self.score_scale)
+        #print(self.alien_points)
+
+
 
 
 
