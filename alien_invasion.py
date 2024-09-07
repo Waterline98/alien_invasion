@@ -54,7 +54,7 @@ def run_game():
     """Запуск основного цикла игры."""
     while True:
         # Добавляем метод update(), чтобы при каждом проходе цикла вызывался метод корабля.
-        gf.check_events(ai_settings, screen, stats, sb, play_button, ship, aliens, bullets)
+        gf.check_events(ai_settings, screen, stats, sb, play_button, ship, aliens, bullets)# Удален аргумент sb
         if stats.game_active:
             ship.update()
             gf.update_bullets(ai_settings, screen, stats, sb, ship, aliens, bullets)

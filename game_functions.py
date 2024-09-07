@@ -54,7 +54,7 @@ def check_keyup_events(event, ship,ai_settings, screen, bullets):
         elif event.key == pygame.K_SPACE:
                 fire_bullet(ai_settings, screen, ship, bullets)
 
-def check_events(ai_settings, screen, stats, sb, play_button, ship, aliens, bullets):
+def check_events(ai_settings, screen, stats, sb, play_button, ship, aliens, bullets): # Удален аргумент sb
         """Обрабатывает нажатия клавиш и события мыши."""
         for event in pygame.event.get():
                 if event.type == pygame.QUIT:
@@ -79,11 +79,11 @@ def check_events(ai_settings, screen, stats, sb, play_button, ship, aliens, bull
 # переводится в состоянии True, и игра начинается.
                 elif event.type == pygame.MOUSEBUTTONDOWN:
                         mouse_x, mouse_y = pygame.mouse.get_pos()
-                        check_play_button(ai_settings, screen, sb, stats, play_button,
+                        check_play_button(ai_settings, screen, stats, sb, play_button,
                                            ship, aliens, bullets, mouse_x, mouse_y) # Удален аргумент sb
 
-def start_game(ai_settings, screen, stats, sb, ship, aliens, bullets):
-        """Запускает новую игру."""
+def start_game(ai_settings, screen, stats, sb, ship, aliens, bullets): # Удален аргумент sb
+        """Запускает новую игру при нажатии кнопки Play."""
         # Указатель мыши скрывается. 
         # Вызов set_visible() со значением False приказ. 
         # Python скрыть указатель, когда он находится над окном игры. 
@@ -93,10 +93,11 @@ def start_game(ai_settings, screen, stats, sb, ship, aliens, bullets):
         stats.reset_stats()
         stats.game_active = True
 
-        # Сброс изображений счетов и уровня.
+        # Сброс изображений счетов и уровня.               Закомментированно 
         sb.prep_score()
         sb.prep_high_score()
         sb.prep_level()
+
         # Очистка списков пришельцев и пуль.
         aliens.empty()
         bullets.empty()
@@ -108,7 +109,7 @@ def start_game(ai_settings, screen, stats, sb, ship, aliens, bullets):
         create_fleet(ai_settings, screen, ship, aliens)
         ship.center_ship()
 
-def check_play_button(ai_settings, screen, stats, sb, play_button,
+def check_play_button(ai_settings, screen, stats, sb, play_button, # Удален аргумент sb
                       ship, aliens, bullets, mouse_x, mouse_y):
         """Запускает новую игру при нажатии кнопки Play."""
         # Флаг button_clicked содержит знач. True или False. 
@@ -117,7 +118,7 @@ def check_play_button(ai_settings, screen, stats, sb, play_button,
         button_clicked = play_button.rect.collidepoint(mouse_x, mouse_y)
         if button_clicked and not stats.game_active:
                 # Сброс игровой статистики.
-                start_game(ai_settings, screen, stats, sb, ship, aliens, bullets)
+                start_game(ai_settings, screen, stats, sb, ship, aliens, bullets)# Удален аргумент sb
 
 # Рефакторинг кода ниже. Перенесен в функцию start_game()
         # # притянут класс Button, прямоуг, и метод который проверяет, 
