@@ -1,3 +1,5 @@
+import json
+
 class GameStats():
     """Отслеживание статистики для игры Alien Invasion."""
     def __init__(self, ai_settings):
@@ -6,7 +8,7 @@ class GameStats():
         self.reset_stats()
 
         # Рекорд не должен сбрасываться.
-        self.high_score = 0
+        self.high_score = self.high_score_user()
         #self.high_score = sb.prep_high_score()
 
         # Игра Alien Invasion запускается в активном состоянии.
@@ -32,3 +34,16 @@ class GameStats():
         self.score = 0
         # Уровень, сбрасывается при запуске новой игры.
         self.level = 1
+
+    def high_score_user(self):
+        """Загружает рекорд игрока в начале новой игры."""
+        file_high_score = 'file_game_stats/high_score.json'
+        with open(file_high_score) as f:
+            record = json.load(f)
+            return(record)
+
+    def write_high_score_users(self):
+        """Записывает рекорд игрока."""
+        file_high_score = 'file_game_stats/high_score.json'
+        with open(file_high_score, 'w') as f:
+            json.dump(self.high_score, f)

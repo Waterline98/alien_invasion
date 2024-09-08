@@ -424,6 +424,8 @@ def check_high_score(stats, sb):
         if stats.score > stats.high_score:
                 stats.high_score = stats.score
                 sb.prep_high_score()
+                # Запись рекорда в файл  high_score.json
+                stats.write_high_score_users()
         # Функция check_high_score() должна вызываться при каждом попадании в 
         # пришельца после обновл. счета в check_bullet_alien_collisions()
 
