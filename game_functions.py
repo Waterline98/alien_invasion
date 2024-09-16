@@ -93,12 +93,16 @@ def start_game(ai_settings, screen, stats, sb, ship, aliens, bullets):
         stats.reset_stats()
         stats.game_active = True
 
-        # Сброс изображений счетов и уровня.               
-        sb.prep_score()
-        sb.prep_high_score()
-        sb.prep_level()
-        # Отрисовка кораблей оставвшихся у игрока.
-        sb.prep_ships()
+        # Рефакторинг кода. см метод prep_image()
+        # # Сброс изображений счетов и уровня.               
+        # sb.prep_score()
+        # sb.prep_high_score()
+        # sb.prep_level()
+        # # Отрисовка кораблей оставвшихся у игрока.
+        # sb.prep_ships()
+
+        # Вывод изображений Счета, Рекорда, Уровень, Кол-во ост. корабл.
+        sb.prep_images()
 
         # Очистка списков пришельцев и пуль.
         aliens.empty()
@@ -228,7 +232,7 @@ def check_bullet_alien_collisions(ai_settings, screen, stats, sb, ship, aliens, 
         # При попадании пули в приш. Pygame возвр. словарь collisions. 
         # Прогр. пров.сущ. ли словарь, и если сущ. - очки приш. доб. в счет.
         if collisions:
-                # Словарь collisions определен, прогр. перебирает все значения в словаре collisiions. 
+                # Словарь collisions определен, прогр. перебирает все значения в словаре collisions. 
                 # (каждое значение предст. собой список приш.  в которых попала одна пуля) 
                 # Стоимость каждого приш. умнож. на кол-во приш. в списке, результ. приб. к текущ. счету.
                 for aliens in collisions.values():

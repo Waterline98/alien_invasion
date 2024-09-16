@@ -82,7 +82,6 @@ run_game()
 # реализация: см. game_functions.py функция update_bullets()
 
 
-# https://it.wikireading.ru/hnHBWKm4P5
-# 
+# https://it.wikireading.ru/hrTa0muFSp
 
  

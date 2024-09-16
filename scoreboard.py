@@ -17,15 +17,16 @@ class Scoreboard():
         # Создается экземпляр объекта шрифта.
         self.font = pygame.font.SysFont(None, 48)
 
-        # Счет игрока. Подготовка исходного изображения. Преобразует выводимый текст в изобр.
-        self.prep_score()
-        # Рекорд.
-        self.prep_high_score()
-        # Уровень.
-        self.prep_level()
-        # Количество оставшихся кораблей у игрока. (вызывается после prep_level)
-        self.prep_ships()
-
+        # Рефакторинг. см метод prep_images(self):
+        # # Счет игрока. Подготовка исходного изображения. Преобразует выводимый текст в изобр.
+        # self.prep_score()
+        # # Рекорд.
+        # self.prep_high_score()
+        # # Уровень.
+        # self.prep_level()
+        # # Количество оставшихся кораблей у игрока. (вызывается после prep_level)
+        # self.prep_ships()
+        self.prep_images()
 
     def prep_score(self):
         """Преобразует текущий счет в графическое изображение."""
@@ -99,3 +100,14 @@ class Scoreboard():
             ship.rect.x = 10 + ship_number*ship.rect.width
             ship.rect.y = 10
             self.ships.add(ship)
+
+    def prep_images(self):
+        """Выводит изображения: Счет игрока, Рекорд, Уровень, Кол-во оставшихся кораблей."""
+        # Счет игрока. Подготовка исходного изображения. Преобразует выводимый текст в изобр.
+        self.prep_score()
+        # Рекорд.
+        self.prep_high_score()
+        # Уровень.
+        self.prep_level()
+        # Количество оставшихся кораблей у игрока. (вызывается после prep_level)
+        self.prep_ships()
