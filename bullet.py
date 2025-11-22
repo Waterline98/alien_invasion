@@ -24,6 +24,8 @@ class Bullet(Sprite):
         self.color = ai_settings.bullet_color
         self.speed_factor = ai_settings.bullet_speed_factor
 
+
+
     def update(self):
         """Перемещает пулю вверх по крану."""
         # Обновление позиции пули в вещественном формате.
@@ -31,6 +33,8 @@ class Bullet(Sprite):
 
         # Обновление позиции прямоугольника.
         self.rect.y = self.y
+
+
 
     def draw_bullet(self):
         """Вывод пули на экран."""
