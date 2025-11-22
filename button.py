@@ -27,6 +27,8 @@ class Button():
         # Вывод стоки текста в виде графического изобр
         self.prep_msg(msg)
 
+
+
     def prep_msg(self, msg):
         """Преобразует msg в прямоугольник и выравнивает текст по центру."""
         # Метод prep_msg() должен получить параметр self и текст. 
@@ -38,7 +40,9 @@ class Button():
         # Изобр. текста выравнивается по центру кнопки
         self.msg_image_rect = self.msg_image.get_rect()
         self.msg_image_rect.center = self.rect.center
-        
+
+
+
     def draw_button(self):
         """Вызывается для отображения кнопки на экране."""
         # Отображение пустой кнопки и вывод сообщения.
@@ -47,5 +51,3 @@ class Button():
         # Вызов метода screen.blit() выводит изобр.текста на экран
         #  с передачей изображ и объекта rect, связанного с изобр.
         self.screen.blit(self.msg_image, self.msg_image_rect)
-
-

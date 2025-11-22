@@ -20,8 +20,6 @@ def run_game():
         (ai_settings.screen_width, ai_settings.screen_height))
     pygame.display.set_caption("Alien Invasion")
 
-    #icon = pygame.image.load('icons/icon3.webp')
-    #pygame.display.set_icon(icon)
     #pygame.display.set_icon(pygame.image.load('icons/icon.png'))
     #pygame.display.set_icon(pygame.image.load('icons/icon3.webp'))
     pygame.display.set_icon(pygame.image.load('icons/icon.jpg'))
@@ -80,8 +78,3 @@ run_game()
 # между которыми обнаружены коллизии. Каждый ключ в словаре это пуля, 
 # а ассоциированное с ним значение - пришелец, в которого попала пуля.
 # реализация: см. game_functions.py функция update_bullets()
-
-
-# https://it.wikireading.ru/hrTa0muFSp
-
- 

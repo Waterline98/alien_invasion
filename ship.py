@@ -21,14 +21,10 @@ class Ship(Sprite): # Импортировали Sprite, объявили о н�
         # Каждый новый корабль появляется: 
         # По оси Х - в центре.
         self.rect.centerx = self.screen_rect.centerx
-        # Низ корабля равен низу экрана.
-        #self.rect.bottom = self.screen_rect.bottom
         
         # По оси У - высота экрана минус высота корабля и минус 40 пикселей. 
         # Корабль появляется с низу, немного отступив от края.
         self.rect.y = self.ai_settings.screen_height - self.rect.height - 40
-        #self.rect.y = ai_settings.screen_height - self.rect.height - 50
-        
 
         # Сохранение вещественной координаты центра корабля.
         # float преобразует значения self.rect.centerx в вещественный формат
@@ -38,23 +34,13 @@ class Ship(Sprite): # Импортировали Sprite, объявили о н�
         self.moving_right = False
         self.moving_left = False
 
+
+
     def update(self):
         """Обновляет позицию корабля с учетом флага."""
         # Инициализирует нажатия клавиш из game_functions.py
         # При нажатии клавиши присваивается  значение True, при отпускании False
         
-        # Код - корабль уходит за границы экрана.
-        #if self.moving_right:
-            #self.rect.centerx += 1 обновление с учетом увеличения скорости ниже
-            # Обновляется атрибут center, не rect
-            #self.center += self.ai_settings.ship_speed_factor
-        # Используем if вместо elif, чтобы про нажатии  обеих клавиш атрибут 
-        # rect.centerx сначала увеличивался, а потом уменьшался.(корабль остановится)
-        #if self.moving_left:
-            #self.rect.centerx -=1
-            #self.center -= self.ai_settings.ship_speed_factor
-
-        # Обновление атрибута center, не rect. Полностью переписали код выше.
         # Код проверяет позицию корабля перед изменением занчения self.center.
         # self.rect.right возвращает координату х  правого края прямоугольника корабля.
         # Если значение меньше значения, возвращаемого sef.screen_rect.right,
@@ -67,9 +53,13 @@ class Ship(Sprite): # Импортировали Sprite, объявили о н�
         # Обновление атрибута rect на основании self.center
         self.rect.centerx = self.center
 
+
+
     def blitme(self):
         """Рисует корабль в текущей позиции."""
         self.screen.blit(self.image, self.rect)
+
+
 
     def center_ship(self):
         """Размещает корабль в центре нижней стороны."""

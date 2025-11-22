@@ -14,8 +14,6 @@ class Alien(Sprite):
         self.image = pygame.image.load('images_alien_ship/alien_ship.png')
         self.rect = self.image.get_rect()
 
-        #self.image_2 = pygame.image.load('images_alien_ship/as2.png')
-
         # Каждый новый пришелец появляется в левом верхнем углу экрана.
         # При этом слева от него доб. интервал, равный ширине приш., 
         # а над ним - интервал, равный высоте.
@@ -23,6 +21,8 @@ class Alien(Sprite):
         self.rect.y = self.rect.height
         # Сохранение точной позиции пришельца.
         self.x = float(self.rect.x)
+
+
 
     def blitme(self):
         """Выводит пришельца в текущем положении."""
@@ -39,17 +39,9 @@ class Alien(Sprite):
                 return True
         
     
+
     def update(self):
-    
-        # """Перемещает корабли пришельцев вправо."""
-        # # При каждом обновлении поз. приш. мы смеещаем его на величину, 
-        # # хран. в alien_speed_factor. Точная поз. приш. хран. в атрибуте self.x, 
-        # # который может принимать вещественные значения. 
-        # # Затем self.x исп. для обновл. поз. прямоугольника приш.
-        # self.x += self.ai_settings.alien_speed_factor
-        # self.rect.x = self.x
-        """Перемещает корабли пришельцев влево и вправо."""
-        # Изменения в методе update(). 
+        """Перемещает корабли пришельцев влево и вправо.""" 
         # Скорость приш. умножается на значение fleet_direction. 
         # Если занчение fleet_direction равно 1, 
         # то значение alien_speed_factor прибавляется к текущей поз. приш.. 
